@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Everything that is not opened below is denied. Staff changes go through the Admin SDK,
+    // which these rules do not apply to.
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isName(value) {
+      return value is string && value.size() > 0 && value.size() <= 60;
+    }
+
+    function changesOnly(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+
+    // The public catalogue.
+    match /brands/{id} { allow read: if true; }
+    match /models/{id} { allow read: if true; }
+    match /posts/{id} { allow read: if true; }
+
+    match /users/{userId} {
+      allow read, delete: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['firstName', 'lastName', 'email', 'phone', 'createdAt'])
+        && isName(request.resource.data.firstName)
+        && isName(request.resource.data.lastName)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.phone.matches('^\\+9665[0-9]{8}$')
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(userId)
+        && changesOnly(['firstName', 'lastName', 'city'])
+        && isName(request.resource.data.firstName)
+        && isName(request.resource.data.lastName)
+        && request.resource.data.get('city', '') is string
+        && request.resource.data.get('city', '').size() <= 60;
+    }
+
+    match /bookings/{bookingId} {
+      function isOpen(booking) {
+        return booking.status in ['booked', 'confirmed'];
+      }
+
+      // The booking must repeat the catalogue exactly, so an edited app cannot choose its own price.
+      function matchesModel(booking) {
+        let model = get(/databases/$(database)/documents/models/$(booking.modelId)).data;
+        return booking.price == model.price
+          && booking.reserveFee == model.reserveFee
+          && booking.modelName == model.name
+          && booking.brandName == model.brandName
+          && booking.imageUrl == model.imageUrl;
+      }
+
+      allow read: if isOwner(resource.data.userId);
+      allow create: if isOwner(request.resource.data.userId)
+        && request.resource.data.keys().hasOnly([
+          'userId', 'modelId', 'modelName', 'brandName', 'imageUrl', 'price', 'reserveFee', 'status', 'createdAt'
+        ])
+        && request.resource.data.status == 'booked'
+        && request.resource.data.createdAt == request.time
+        && matchesModel(request.resource.data);
+      // The only change a customer can make is to cancel, before documents are verified.
+      allow update: if isOwner(resource.data.userId)
+        && isOpen(resource.data)
+        && changesOnly(['status', 'cancelReason', 'cancelledAt'])
+        && request.resource.data.status == 'cancelled'
+        && request.resource.data.cancelReason in ['changedMind', 'otherCar', 'tooLong', 'other']
+        && request.resource.data.cancelledAt == request.time;
+
+      match /documents/{type} {
+        function booking() {
+          return get(/databases/$(database)/documents/bookings/$(bookingId)).data;
+        }
+
+        allow read: if isOwner(booking().userId);
+        // Customers can send or replace a document, but never approve one.
+        allow create, update: if isOwner(booking().userId)
+          && isOpen(booking())
+          && type in ['nationalId', 'drivingLicense']
+          && (resource == null || resource.data.status != 'approved')
+          && request.resource.data.keys().hasOnly(['status', 'path', 'uploadedAt'])
+          && request.resource.data.status == 'uploaded'
+          && request.resource.data.path == 'documents/' + request.auth.uid + '/' + bookingId + '/' + type
+          && request.resource.data.uploadedAt == request.time;
+      }
+    }
+  }
+}
