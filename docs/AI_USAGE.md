@@ -30,4 +30,17 @@ documentation in this project. It read the Figma design through the Figma connec
 - Without internet, Home on Android looked empty instead of showing an error.
 - The photo picker asked for camera and microphone access that the app never uses.
 
-**Independent review:** to be completed by the developer before submission.
+**Independent review by the developer**
+
+The developer created the Firebase project and its test phone numbers, and approved the website release
+and the sample data before they went live.
+
+Code read line by line, ticked once done:
+
+- [ ] `firebase/firestore.rules` and `storage.rules`: customers reach only their own data, cannot set
+  their own price, and cannot approve their own documents.
+- [ ] `src/domain`: VAT, booking steps, and when a booking can be cancelled.
+- [ ] `src/features/bookings/booking-repository.ts`: booking, cancelling and document upload.
+- [ ] `src/features/auth/auth-repository.ts`: registration, login and phone verification.
+- [ ] `src/app/_layout.tsx`: which screens each visitor can open.
+- [ ] `src/services/firebase/sdk.ts` and `sdk.native.ts`: one Firebase layer for web and phones.
