@@ -12,7 +12,7 @@ type CarCoverProps = { url: string | null; name: string; caption?: string; heigh
 export function CarCover({ url, name, caption, height }: CarCoverProps) {
   return (
     <View>
-      <CarPhoto url={url} name={name} height={height} />
+      <CarPhoto url={url} name={name} height={height} hasStrip />
       <View style={styles.strip}>
         <AppText variant="heading">{name}</AppText>
         {caption ? <AppText tone="secondary">{caption}</AppText> : null}
