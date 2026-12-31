@@ -7,6 +7,7 @@ import {
   confirmPasswordReset,
   createUserWithEmailAndPassword,
   db,
+  deleteField,
   deleteUser,
   doc,
   getDoc,
@@ -16,11 +17,12 @@ import {
   serverTimestamp,
   setDoc,
   signInWithEmailAndPassword,
+  updateDoc,
   updateProfile,
 } from '@/services/firebase/sdk';
 
-import type { LoginValues, RegisterValues } from './auth-schemas';
-import { canReceiveCode } from './test-phones';
+import type { LoginValues, PhoneValues, RegisterValues } from './auth-schemas';
+import { canReceiveCode } from '@/services/firebase/test-phones';
 
 const phoneSchema = z.object({ phone: z.string().optional() });
 
@@ -59,6 +61,11 @@ export const authRepository = {
   getPendingPhone: async () => {
     const snapshot = await getDoc(doc(db, 'users', currentUser().uid));
     return phoneSchema.parse(snapshot.data()).phone ?? null;
+  },
+  /** An empty number removes the saved one. The rules refuse this once the number is verified. */
+  changePhone: async ({ country, mobile }: PhoneValues) => {
+    const phone = mobile ? fullPhoneNumber(country, mobile) : deleteField();
+    await updateDoc(doc(db, 'users', currentUser().uid), { phone });
   },
   sendPhoneCode: async (phone: string) => {
     if (!canReceiveCode(phone)) throw Object.assign(new Error('Not a test number'), { code: 'app/test-phone-only' });

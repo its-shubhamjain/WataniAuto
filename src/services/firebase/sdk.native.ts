@@ -40,6 +40,7 @@ export {
 export {
   collection,
   deleteDoc,
+  deleteField,
   doc,
   getDoc,
   getDocs,

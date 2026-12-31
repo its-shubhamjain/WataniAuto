@@ -12,6 +12,17 @@ service cloud.firestore {
       return value is string && value.size() > 0 && value.size() <= 60;
     }
 
+    // The number is optional. Saudi and Indian mobile numbers are accepted.
+    function isPhoneOrMissing(data) {
+      return data.get('phone', '').matches('^(\\+(9665[0-9]{8}|91[6-9][0-9]{9}))?$');
+    }
+
+    // A number can change until it is verified. After that it must match the one on the account.
+    function keepsVerifiedPhone() {
+      return !('phone_number' in request.auth.token)
+        || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['phone']);
+    }
+
     function changesOnly(fields) {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
     }
@@ -28,10 +39,12 @@ service cloud.firestore {
         && isName(request.resource.data.firstName)
         && isName(request.resource.data.lastName)
         && request.resource.data.email == request.auth.token.email
-        && request.resource.data.get('phone', '').matches('^(\\+(9665[0-9]{8}|91[6-9][0-9]{9}))?$')
+        && isPhoneOrMissing(request.resource.data)
         && request.resource.data.createdAt == request.time;
       allow update: if isOwner(userId)
-        && changesOnly(['firstName', 'lastName', 'city'])
+        && changesOnly(['firstName', 'lastName', 'city', 'phone'])
+        && isPhoneOrMissing(request.resource.data)
+        && keepsVerifiedPhone()
         && isName(request.resource.data.firstName)
         && isName(request.resource.data.lastName)
         && request.resource.data.get('city', '') is string

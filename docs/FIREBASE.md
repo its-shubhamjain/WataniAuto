@@ -29,9 +29,9 @@ Steps 5 and 6 change the live project.
 
 Phone codes, test numbers included, need Saudi Arabia allowed in Authentication > Settings > SMS
 region policy. For testing, add test phone numbers in Authentication, and list the same numbers in `.env`:
-`EXPO_PUBLIC_TEST_PHONES=+966500000001`. The app then refuses every other number, so it never sends a
-paid SMS. Leave the line out to send real codes. This check is in the app, not on the server, so also
-set a budget alert. A test number can belong to one account at a time. On localhost only
+`EXPO_PUBLIC_TEST_PHONES=+966500000001`. The app then refuses every other number and skips
+reCAPTCHA, which makes Firebase refuse numbers that are not in its own test list. Leave the line out to
+send real codes. This is set in the app, not on the server, so also set a budget alert. A test number can belong to one account at a time. On localhost only
 test numbers work, because Firebase does not accept localhost for real phone codes. The password reset link
 opens in the app only after its address is set in the console's email template.
 

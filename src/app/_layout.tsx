@@ -89,6 +89,7 @@ function RootNavigator() {
         </Stack.Protected>
         <Stack.Protected guard={needsPhoneCheck} redirectTo="(tabs)">
           <Stack.Screen name="verify-phone" />
+          <Stack.Screen name="change-phone" />
         </Stack.Protected>
       </Stack.Protected>
     </Stack>

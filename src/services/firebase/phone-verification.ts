@@ -1,10 +1,11 @@
 import { PhoneAuthProvider, RecaptchaVerifier } from 'firebase/auth';
 
 import { auth } from './sdk';
+import { usesTestPhonesOnly } from './test-phones';
 
-// Firebase refuses reCAPTCHA from localhost for phone codes. Skipping it works only with the test numbers
-// saved in the Firebase console, and never in a production build.
-if (__DEV__) auth.settings.appVerificationDisabledForTesting = true;
+// Skips reCAPTCHA. Firebase then accepts only the test numbers saved in its console, and never sends an SMS.
+// Development needs it too, because Firebase refuses reCAPTCHA from localhost for phone codes.
+if (__DEV__ || usesTestPhonesOnly) auth.settings.appVerificationDisabledForTesting = true;
 
 /** Texts a code to the phone and returns the id needed to confirm it. The web must pass an invisible reCAPTCHA first. */
 export async function sendPhoneCode(phone: string): Promise<string> {

@@ -55,8 +55,17 @@ export function ProfileScreen() {
             )}
           </QueryView>
           <View style={styles.list}>
-            {session.user.phoneVerified || !profile.data?.phone ? null : (
-              <MenuRow icon="cellphone-check" label={t('profile.verifyPhone')} onPress={() => router.push('/verify-phone')} />
+            {session.user.phoneVerified || !profile.data ? null : (
+              <>
+                {profile.data.phone ? (
+                  <MenuRow icon="cellphone-check" label={t('profile.verifyPhone')} onPress={() => router.push('/verify-phone')} />
+                ) : null}
+                <MenuRow
+                  icon="cellphone"
+                  label={t(profile.data.phone ? 'auth.changePhone' : 'profile.addPhone')}
+                  onPress={() => router.push('/change-phone')}
+                />
+              </>
             )}
             <MenuRow icon="lock" label={t('profile.changePassword')} onPress={() => router.push('/profile/password')} />
             <MenuRow icon="car-clock" label={t('nav.bookings')} onPress={() => router.navigate('/bookings')} />

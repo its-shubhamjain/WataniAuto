@@ -4,7 +4,7 @@ import { brokenPasswordRules, type PasswordRule } from '@/domain/password';
 import { fullPhoneNumber, isMobileNumber, type PhoneCountry } from '@/domain/phone';
 
 import type { ErrorKey } from './auth-error';
-import { canReceiveCode } from './test-phones';
+import { canReceiveCode } from '@/services/firebase/test-phones';
 
 const message = (key: ErrorKey) => key;
 
@@ -18,13 +18,26 @@ const passwordMessages: Record<PasswordRule, ErrorKey> = {
 
 const mobileMessages: Record<PhoneCountry, ErrorKey> = { SA: 'errors.mobile', IN: 'errors.mobileIndia' };
 
-type MobileValues = { country: PhoneCountry; mobile: string };
+const phoneFields = { country: z.enum(['SA', 'IN']), mobile: z.string() };
 
-function mobileError({ country, mobile }: MobileValues): ErrorKey | undefined {
+export type PhoneValues = { country: PhoneCountry; mobile: string };
+
+function mobileError({ country, mobile }: PhoneValues): ErrorKey | undefined {
   if (mobile === '') return undefined;
   if (!isMobileNumber(country, mobile)) return mobileMessages[country];
   return canReceiveCode(fullPhoneNumber(country, mobile)) ? undefined : 'errors.testPhoneOnly';
 }
+
+// The number is optional, but one that is given must be correct and able to get a code.
+const mobileCheck = {
+  check: (values: PhoneValues) => mobileError(values) === undefined,
+  options: {
+    path: ['mobile'],
+    error: ({ input }: { input?: unknown }) => mobileError(input as PhoneValues),
+    // Without this, the check waits until every other field is correct.
+    when: () => true,
+  },
+};
 
 const required = z.string().trim().min(1, message('errors.required'));
 const email = required.pipe(z.email(message('errors.email')));
@@ -61,20 +74,15 @@ export const registerSchema = z
     firstName: required,
     lastName: required,
     email,
-    country: z.enum(['SA', 'IN']),
-    mobile: z.string(),
+    ...phoneFields,
     password: newPassword,
     confirmPassword: z.string(),
     acceptsTerms: z.boolean().refine((accepted) => accepted, message('errors.terms')),
   })
-  // The number is optional, but one that is given must be correct and able to get a code.
-  .refine((values) => mobileError(values) === undefined, {
-    path: ['mobile'],
-    error: ({ input }) => mobileError(input as MobileValues),
-    // Without this, the check waits until every other field is correct.
-    when: () => true,
-  })
+  .refine(mobileCheck.check, mobileCheck.options)
   .refine(passwordsMatch.check, passwordsMatch.options);
+
+export const phoneSchema = z.object(phoneFields).refine(mobileCheck.check, mobileCheck.options);
 
 export type LoginValues = z.infer<typeof loginSchema>;
 export type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>;

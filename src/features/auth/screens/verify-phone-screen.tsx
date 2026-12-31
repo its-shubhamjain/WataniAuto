@@ -73,6 +73,7 @@ export function VerifyPhoneScreen() {
         disabled={!canResend || !phoneNumber || sendCode.isPending}
         onPress={resend}
       />
+      <TextLink label={t('auth.changePhone')} onPress={() => router.replace('/change-phone')} />
       <TextLink label={t('auth.later')} onPress={() => router.dismissTo('/home')} />
     </AuthFrame>
   );

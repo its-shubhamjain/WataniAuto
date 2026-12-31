@@ -10,21 +10,16 @@ import { spacing } from '@/shared/theme/tokens';
 import { Button } from '@/shared/ui/atoms/button';
 import { TextLink } from '@/shared/ui/atoms/text-link';
 import { Checkbox } from '@/shared/ui/molecules/checkbox';
-import { Chip } from '@/shared/ui/molecules/chip';
 import { useGoBack } from '@/shared/ui/use-go-back';
 
 import type { ErrorKey } from '../auth-error';
 import { authRepository } from '../auth-repository';
 import { registerSchema, type RegisterValues } from '../auth-schemas';
 import { AuthFrame } from '../ui/auth-frame';
+import { CountryChips, dialCode } from '../ui/country-chips';
 import { FormError } from '../ui/form-error';
 import { FormTextField } from '../ui/form-text-field';
 import { useSubmit } from '../ui/use-submit';
-
-const COUNTRIES = Object.keys(PHONE_COUNTRIES) as PhoneCountry[];
-
-/** The marks keep the plus sign in front of the number in Arabic. */
-const dialCode = (country: PhoneCountry) => `\u2066${PHONE_COUNTRIES[country].dialCode}\u2069`;
 
 export function RegisterScreen() {
   const { t } = useTranslation();
@@ -66,16 +61,7 @@ export function RegisterScreen() {
         </View>
       </View>
       <FormTextField control={control} name="email" label={t('auth.email')} autoComplete="email" keyboardType="email-address" />
-      <View role="group" aria-label={t('auth.country')} style={styles.countries}>
-        {COUNTRIES.map((option) => (
-          <Chip
-            key={option}
-            label={`${t(`auth.country${option}`)} ${dialCode(option)}`}
-            selected={country === option}
-            onPress={() => chooseCountry(option)}
-          />
-        ))}
-      </View>
+      <CountryChips value={country} onChange={chooseCountry} />
       <FormTextField
         control={control}
         name="mobile"
@@ -112,6 +98,5 @@ export function RegisterScreen() {
 const styles = StyleSheet.create({
   names: { flexDirection: 'row', gap: spacing.sm },
   name: { flex: 1 },
-  countries: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   links: { flexDirection: 'row', gap: spacing.md },
 });
