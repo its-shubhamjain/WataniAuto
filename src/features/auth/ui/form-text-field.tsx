@@ -15,13 +15,20 @@ type FormTextFieldProps<Values extends FieldValues> = {
 } & Pick<
   TextInputProps,
   'autoComplete' | 'keyboardType' | 'placeholder' | 'onSubmitEditing' | 'autoCapitalize' | 'maxLength'
-> & { prefix?: string };
+> & {
+    prefix?: string;
+    /** A problem the server found with this field, shown when the form itself finds none. */
+    serverErrorKey?: ErrorKey;
+    invalid?: boolean;
+    errorBelow?: boolean;
+  };
 
 /** Joins React Hook Form to the plain TextField and translates the schema's error key. */
 export function FormTextField<Values extends FieldValues>({
   control,
   name,
   isPassword = false,
+  serverErrorKey,
   ...props
 }: FormTextFieldProps<Values>) {
   const { t } = useTranslation();
@@ -29,7 +36,7 @@ export function FormTextField<Values extends FieldValues>({
   // The native input owns its text. Sending each letter back to it can drop letters in fast typing.
   const [initialValue] = useState<string>(field.value);
   // Schemas only ever use error keys as messages.
-  const errorKey = fieldState.error?.message as ErrorKey | undefined;
+  const errorKey = (fieldState.error?.message as ErrorKey | undefined) ?? serverErrorKey;
 
   return (
     <TextField

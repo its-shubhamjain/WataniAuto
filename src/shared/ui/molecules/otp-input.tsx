@@ -1,15 +1,25 @@
-import { useRef, useState, type ComponentRef } from 'react';
+import { use, useRef, useState, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
+import { glassField } from '@/shared/theme/glass';
+import { OnGlass } from '@/shared/theme/on-glass';
 import { colors, radius, spacing } from '@/shared/theme/tokens';
 
 import { AppText } from '../atoms/app-text';
 
-type OtpInputProps = { label: string; length: number; value: string; error?: string; onChange: (code: string) => void };
+type OtpInputProps = {
+  label: string;
+  length: number;
+  value: string;
+  error?: string;
+  onChange: (code: string) => void;
+  onSubmit?: () => void;
+};
 
 /** One real input sits invisibly over the boxes, so paste and SMS autofill work as they do in any text field. */
-export function OtpInput({ label, length, value, error, onChange }: OtpInputProps) {
+export function OtpInput({ label, length, value, error, onChange, onSubmit }: OtpInputProps) {
   const input = useRef<ComponentRef<typeof TextInput>>(null);
+  const onGlass = use(OnGlass);
   const [focused, setFocused] = useState(false);
   const boxes = Array.from({ length }, (_, index) => index);
 
@@ -21,6 +31,7 @@ export function OtpInput({ label, length, value, error, onChange }: OtpInputProp
             key={index}
             style={[
               styles.box,
+              onGlass && glassField,
               focused && index === Math.min(value.length, length - 1) && styles.active,
               error !== undefined && styles.invalid,
             ]}>
@@ -31,12 +42,14 @@ export function OtpInput({ label, length, value, error, onChange }: OtpInputProp
           ref={input}
           accessibilityLabel={label}
           autoComplete="one-time-code"
+          blurOnSubmit={false}
           caretHidden
           keyboardType="number-pad"
           maxLength={length}
           onBlur={() => setFocused(false)}
           onChangeText={(text) => onChange(text.replace(/\D/g, ''))}
           onFocus={() => setFocused(true)}
+          onSubmitEditing={onSubmit}
           style={styles.input}
           textContentType="oneTimeCode"
           value={value}

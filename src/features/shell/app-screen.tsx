@@ -27,11 +27,11 @@ type AppScreenProps = PropsWithChildren<{
 export function AppScreen({ title, showBack = false, backBesideTitle = false, parent, width, children }: AppScreenProps) {
   const { t } = useTranslation();
   const isWide = useBreakpoint() !== 'mobile';
-  const goBack = useGoBack(parent?.href ?? '/');
+  const goBack = useGoBack(parent?.href ?? '/home');
 
   const renderTop = (text: string) => {
     if (isWide) {
-      const home: Crumb = { title: t('nav.home'), href: '/' };
+      const home: Crumb = { title: t('nav.home'), href: '/home' };
       return <Breadcrumbs trail={parent ? [home, parent] : [home]} current={text} />;
     }
     if (showBack && backBesideTitle) {

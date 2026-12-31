@@ -1,7 +1,9 @@
+import { use } from 'react';
 import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
 
 import { usePreferences } from '@/shared/i18n/preferences';
-import { colors, typography } from '@/shared/theme/tokens';
+import { OnGlass } from '@/shared/theme/on-glass';
+import { colors, radius, spacing, typography } from '@/shared/theme/tokens';
 
 type AppTextProps = TextProps & {
   variant?: keyof typeof typography;
@@ -11,7 +13,9 @@ type AppTextProps = TextProps & {
 
 export function AppText({ variant = 'body', tone = 'default', align = 'start', style, ...props }: AppTextProps) {
   const language = usePreferences((state) => state.language);
-  return <Text {...props} style={[typography[variant], styles[tone], { textAlign: toTextAlign(align, language === 'ar') }, style]} />;
+  const isLabel = use(OnGlass) && tone === 'error';
+  const textAlign = toTextAlign(align, language === 'ar');
+  return <Text {...props} style={[typography[variant], styles[tone], isLabel && styles.errorLabel, { textAlign }, style]} />;
 }
 
 /**
@@ -29,4 +33,12 @@ const styles = StyleSheet.create({
   secondary: { color: colors.textSecondary },
   muted: { color: colors.textMuted },
   error: { color: colors.errorText },
+  errorLabel: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: spacing.xs,
+    paddingVertical: spacing.xs / 2,
+    borderRadius: radius.web,
+    color: colors.text,
+    backgroundColor: colors.errorFill,
+  },
 });

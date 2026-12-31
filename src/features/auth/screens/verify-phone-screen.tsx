@@ -22,7 +22,7 @@ const RESEND_SECONDS = 59;
 export function VerifyPhoneScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const goBack = useGoBack('/');
+  const goBack = useGoBack('/home');
   const { refresh } = useSession();
   const [code, setCode] = useState('');
   const { secondsLeft, restart } = useCountdown(RESEND_SECONDS);
@@ -34,7 +34,7 @@ export function VerifyPhoneScreen() {
       if (!sendCode.data) return;
       await authRepository.confirmPhone(sendCode.data, code);
       await refresh();
-      router.dismissTo('/');
+      router.dismissTo('/home');
     },
   });
 
@@ -46,6 +46,10 @@ export function VerifyPhoneScreen() {
   }, [phoneNumber, send]);
 
   const error = confirm.error ?? sendCode.error ?? phone.error;
+  const canVerify = code.length === CODE_LENGTH && sendCode.data !== undefined && !confirm.isPending;
+  const verify = () => {
+    if (canVerify) confirm.mutate();
+  };
   const canResend = secondsLeft === 0 || sendCode.isError;
 
   const resend = () => {
@@ -54,26 +58,22 @@ export function VerifyPhoneScreen() {
     send(phoneNumber);
   };
 
-  if (phoneNumber === null) return <Redirect href="/" />;
+  if (phoneNumber === null) return <Redirect href="/home" />;
 
   return (
     <AuthFrame title={t('auth.verifyTitle')} onBack={goBack}>
       {phoneNumber ? (
         <AppText variant="bodyLarge">{t('auth.verifyBody', { phone: `\u2066${phoneNumber}\u2069` })}</AppText>
       ) : null}
-      <OtpInput label={t('auth.code')} length={CODE_LENGTH} value={code} onChange={setCode} />
+      <OtpInput label={t('auth.code')} length={CODE_LENGTH} value={code} onChange={setCode} onSubmit={verify} />
       <FormError errorKey={error ? authErrorKey(error) : undefined} />
-      <Button
-        label={t('auth.verify')}
-        disabled={code.length < CODE_LENGTH || !sendCode.data || confirm.isPending}
-        onPress={() => confirm.mutate()}
-      />
+      <Button label={t('auth.verify')} disabled={!canVerify} onPress={verify} />
       <TextLink
         label={canResend ? t('auth.resend') : t('auth.resendIn', { time: `0:${String(secondsLeft).padStart(2, '0')}` })}
         disabled={!canResend || !phoneNumber || sendCode.isPending}
         onPress={resend}
       />
-      <TextLink label={t('auth.later')} onPress={() => router.dismissTo('/')} />
+      <TextLink label={t('auth.later')} onPress={() => router.dismissTo('/home')} />
     </AuthFrame>
   );
 }

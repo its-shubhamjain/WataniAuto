@@ -62,7 +62,7 @@ export function RegisterScreen() {
           <FormTextField control={control} name="firstName" label={t('auth.firstName')} autoComplete="given-name" autoCapitalize="words" />
         </View>
         <View style={styles.name}>
-          <FormTextField control={control} name="lastName" label={t('auth.lastName')} autoComplete="family-name" autoCapitalize="words" />
+          <FormTextField control={control} name="lastName" label={t('auth.lastName')} autoComplete="family-name" autoCapitalize="words" errorBelow />
         </View>
       </View>
       <FormTextField control={control} name="email" label={t('auth.email')} autoComplete="email" keyboardType="email-address" />

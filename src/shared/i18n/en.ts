@@ -8,6 +8,8 @@ export const en = {
     englishGreeting: 'Welcome to Watani Auto',
     english: 'English',
     arabic: 'العربية',
+    englishCode: 'EN',
+    arabicCode: 'AR',
     next: 'Next',
   },
   nav: {

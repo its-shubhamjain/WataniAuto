@@ -12,12 +12,19 @@ export const colors = {
   error: '#F62424',
   /** Lighter than `error`, because small red text is hard to read on the dark background. */
   errorText: '#FF7A7A',
+  /** Behind white error text, and the border of a wrong field on glass. */
+  errorFill: '#E71515',
   text: '#FFFFFF',
   textSecondary: 'rgba(255, 255, 255, 0.87)',
   textMuted: 'rgba(255, 255, 255, 0.57)',
   field: 'rgba(24, 27, 32, 0.35)',
   fieldBorder: 'rgba(255, 255, 255, 0.57)',
   panel: 'rgba(24, 27, 32, 0.55)',
+  glassTop: 'rgba(255, 255, 255, 0.16)',
+  glassBottom: 'rgba(255, 255, 255, 0.04)',
+  glassClear: 'rgba(255, 255, 255, 0)',
+  glassBorder: 'rgba(255, 255, 255, 0.5)',
+  shadow: 'rgba(0, 0, 0, 0.24)',
   backdrop: 'rgba(0, 0, 0, 0.7)',
   tile: 'rgba(255, 255, 255, 0.1)',
   photoTop: '#3B4753',
@@ -54,4 +61,4 @@ export const typography = {
 
 export const breakpoints = { tablet: 768, desktop: 1200 } as const;
 
-export const layout = { controlHeight: 56, fieldHeight: 52, tabBarHeight: 60, contentMaxWidth: 1240 } as const;
+export const layout = { controlHeight: 56, fieldHeight: 52, tabBarHeight: 60, brandBarHeight: 80, siteGutter: 100, contentMaxWidth: 1240 } as const;
