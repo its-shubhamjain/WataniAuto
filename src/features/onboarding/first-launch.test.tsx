@@ -1,0 +1,32 @@
+import { act, screen } from '@testing-library/react-native';
+import { renderRouter } from 'expo-router/testing-library';
+import { Text } from 'react-native';
+
+import RootLayout from '@/app/_layout';
+import { usePreferences } from '@/shared/i18n/preferences';
+
+jest.mock('@expo-google-fonts/alexandria', () => ({ useFonts: () => [true, null] }));
+jest.mock('@/shared/i18n/direction', () => ({ applyDirection: jest.fn() }));
+jest.mock('@/features/session/session-provider', () => ({
+  SessionProvider: ({ children }: { children: React.ReactNode }) => children,
+  useSession: () => ({ status: 'guest' }),
+}));
+
+const routes = {
+  _layout: RootLayout,
+  language: () => <Text>language</Text>,
+  tutorial: () => <Text>tutorial</Text>,
+  '(tabs)/index': () => <Text>home</Text>,
+  '(auth)/login': () => <Text>login</Text>,
+};
+
+test.each([
+  { hasChosenLanguage: false, hasSeenTutorial: false, opens: 'language' },
+  { hasChosenLanguage: true, hasSeenTutorial: false, opens: 'tutorial' },
+  { hasChosenLanguage: true, hasSeenTutorial: true, opens: 'home' },
+])('a launch opens $opens', async ({ opens, ...preferences }) => {
+  usePreferences.setState({ language: 'en', ...preferences });
+  await renderRouter(routes, { initialUrl: '/' });
+  await act(async () => {});
+  expect(screen.getByText(opens)).toBeTruthy();
+});
