@@ -34,7 +34,7 @@ export function VerifyPhoneScreen() {
       if (!sendCode.data) return;
       await authRepository.confirmPhone(sendCode.data, code);
       await refresh();
-      router.replace('/');
+      router.dismissTo('/');
     },
   });
 
@@ -63,7 +63,7 @@ export function VerifyPhoneScreen() {
         disabled={!canResend || !phoneNumber || sendCode.isPending}
         onPress={() => phoneNumber && send(phoneNumber)}
       />
-      <TextLink label={t('auth.later')} onPress={() => router.replace('/')} />
+      <TextLink label={t('auth.later')} onPress={() => router.dismissTo('/')} />
     </AuthFrame>
   );
 }

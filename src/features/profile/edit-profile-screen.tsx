@@ -1,6 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
-import { useRouter } from 'expo-router';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
@@ -12,6 +11,7 @@ import { useSession } from '@/features/session/session-provider';
 import { AppScreen } from '@/features/shell/app-screen';
 import { Button } from '@/shared/ui/atoms/button';
 import { QueryView } from '@/shared/ui/organisms/query-view';
+import { useGoBack } from '@/shared/ui/use-go-back';
 
 import { profileRepository, type Profile } from './profile-repository';
 import { profileKey, useProfile } from './use-profile';
@@ -28,7 +28,7 @@ export function EditProfileScreen() {
 
 function EditForm({ profile }: { profile: Profile }) {
   const { t } = useTranslation();
-  const router = useRouter();
+  const goBack = useGoBack('/profile');
   const { refresh } = useSession();
   const queryClient = useQueryClient();
   const { control, handleSubmit } = useForm<ProfileValues>({
@@ -41,7 +41,7 @@ function EditForm({ profile }: { profile: Profile }) {
       await profileRepository.update(values);
       await queryClient.invalidateQueries({ queryKey: profileKey });
       await refresh();
-      router.navigate('/profile');
+      goBack();
     }),
   );
 

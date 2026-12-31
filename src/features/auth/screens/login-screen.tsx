@@ -47,7 +47,7 @@ export function LoginScreen() {
         <AppText>{t('auth.newUser')}</AppText>
         <TextLink label={t('auth.registerLink')} onPress={() => router.push('/register')} />
       </View>
-      <TextLink plain label={t('auth.skip')} onPress={() => router.replace('/')} />
+      <TextLink plain label={t('auth.skip')} onPress={() => router.dismissTo('/')} />
     </AuthFrame>
   );
 }

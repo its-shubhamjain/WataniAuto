@@ -9,6 +9,7 @@ import { spacing } from '@/shared/theme/tokens';
 import { Button } from '@/shared/ui/atoms/button';
 import { TextLink } from '@/shared/ui/atoms/text-link';
 import { Checkbox } from '@/shared/ui/molecules/checkbox';
+import { useGoBack } from '@/shared/ui/use-go-back';
 
 import type { ErrorKey } from '../auth-error';
 import { authRepository } from '../auth-repository';
@@ -21,6 +22,7 @@ import { useSubmit } from '../ui/use-submit';
 export function RegisterScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const goBack = useGoBack('/login');
   const { control, handleSubmit } = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
@@ -44,7 +46,7 @@ export function RegisterScreen() {
   );
 
   return (
-    <AuthFrame title={t('auth.registerTitle')} onBack={() => router.navigate('/login')}>
+    <AuthFrame title={t('auth.registerTitle')} onBack={goBack}>
       <View style={styles.names}>
         <View style={styles.name}>
           <FormTextField control={control} name="firstName" label={t('auth.firstName')} autoComplete="given-name" autoCapitalize="words" />
