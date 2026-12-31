@@ -43,9 +43,11 @@ export function ProfileScreen() {
                 <View style={styles.details}>
                   <AppText variant="heading">{`${data.firstName} ${data.lastName}`}</AppText>
                   <AppText tone="secondary">{data.email}</AppText>
-                  <AppText tone="secondary" style={styles.phone}>
-                    {data.phone}
-                  </AppText>
+                  {data.phone ? (
+                    <AppText tone="secondary" style={styles.phone}>
+                      {data.phone}
+                    </AppText>
+                  ) : null}
                   {data.city ? <AppText tone="secondary">{data.city}</AppText> : null}
                 </View>
                 <IconButton icon="pencil" label={t('profile.edit')} onPress={() => router.push('/profile/edit')} />
@@ -53,7 +55,7 @@ export function ProfileScreen() {
             )}
           </QueryView>
           <View style={styles.list}>
-            {session.user.phoneVerified ? null : (
+            {session.user.phoneVerified || !profile.data?.phone ? null : (
               <MenuRow icon="cellphone-check" label={t('profile.verifyPhone')} onPress={() => router.push('/verify-phone')} />
             )}
             <MenuRow icon="lock" label={t('profile.changePassword')} onPress={() => router.push('/profile/password')} />

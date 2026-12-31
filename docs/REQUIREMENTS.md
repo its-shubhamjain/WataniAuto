@@ -15,7 +15,8 @@ sign-up inside the mobile app, 6-digit OTP, realistic sample data, simulated doc
 
 - The design has photos for seven of the sample cars. The other six show a placeholder.
 - The Figma ID card pictures are left out, because they look like real people's documents.
-- The country code is fixed to +966. The design shows a selector.
+- Mobile numbers can be Saudi (+966) or Indian (+91). The design's full country list is not built. The number is
+  optional, and this demo sends codes only to its test numbers, so testing costs nothing.
 - The 24-hour lock after 5 wrong codes needs a server function. Firebase's own attempt limit applies for now.
 - The in-app reset page needs its address set in the Firebase console's email template.
 - Reserve now opens a short confirmation page, not the full customise and checkout flow. Payment is simulated.

@@ -1,8 +1,10 @@
 import { z } from 'zod';
 
 import { brokenPasswordRules, type PasswordRule } from '@/domain/password';
+import { fullPhoneNumber, isMobileNumber, type PhoneCountry } from '@/domain/phone';
 
 import type { ErrorKey } from './auth-error';
+import { canReceiveCode } from './test-phones';
 
 const message = (key: ErrorKey) => key;
 
@@ -13,6 +15,16 @@ const passwordMessages: Record<PasswordRule, ErrorKey> = {
   number: 'errors.passwordNumber',
   special: 'errors.passwordSpecial',
 };
+
+const mobileMessages: Record<PhoneCountry, ErrorKey> = { SA: 'errors.mobile', IN: 'errors.mobileIndia' };
+
+type MobileValues = { country: PhoneCountry; mobile: string };
+
+function mobileError({ country, mobile }: MobileValues): ErrorKey | undefined {
+  if (mobile === '') return undefined;
+  if (!isMobileNumber(country, mobile)) return mobileMessages[country];
+  return canReceiveCode(fullPhoneNumber(country, mobile)) ? undefined : 'errors.testPhoneOnly';
+}
 
 const required = z.string().trim().min(1, message('errors.required'));
 const email = required.pipe(z.email(message('errors.email')));
@@ -49,10 +61,18 @@ export const registerSchema = z
     firstName: required,
     lastName: required,
     email,
-    mobile: z.string().regex(/^5\d{8}$/, message('errors.mobile')),
+    country: z.enum(['SA', 'IN']),
+    mobile: z.string(),
     password: newPassword,
     confirmPassword: z.string(),
     acceptsTerms: z.boolean().refine((accepted) => accepted, message('errors.terms')),
+  })
+  // The number is optional, but one that is given must be correct and able to get a code.
+  .refine((values) => mobileError(values) === undefined, {
+    path: ['mobile'],
+    error: ({ input }) => mobileError(input as MobileValues),
+    // Without this, the check waits until every other field is correct.
+    when: () => true,
   })
   .refine(passwordsMatch.check, passwordsMatch.options);
 

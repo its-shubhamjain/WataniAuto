@@ -28,7 +28,7 @@ service cloud.firestore {
         && isName(request.resource.data.firstName)
         && isName(request.resource.data.lastName)
         && request.resource.data.email == request.auth.token.email
-        && request.resource.data.phone.matches('^\\+9665[0-9]{8}$')
+        && request.resource.data.get('phone', '').matches('^(\\+(9665[0-9]{8}|91[6-9][0-9]{9}))?$')
         && request.resource.data.createdAt == request.time;
       allow update: if isOwner(userId)
         && changesOnly(['firstName', 'lastName', 'city'])

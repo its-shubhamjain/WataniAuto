@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -48,9 +48,19 @@ export function VerifyPhoneScreen() {
   const error = confirm.error ?? sendCode.error ?? phone.error;
   const canResend = secondsLeft === 0 || sendCode.isError;
 
+  const resend = () => {
+    if (!phoneNumber) return;
+    confirm.reset();
+    send(phoneNumber);
+  };
+
+  if (phoneNumber === null) return <Redirect href="/" />;
+
   return (
     <AuthFrame title={t('auth.verifyTitle')} onBack={goBack}>
-      <AppText variant="bodyLarge">{t('auth.verifyBody', { phone: `\u2066${phoneNumber ?? ''}\u2069` })}</AppText>
+      {phoneNumber ? (
+        <AppText variant="bodyLarge">{t('auth.verifyBody', { phone: `\u2066${phoneNumber}\u2069` })}</AppText>
+      ) : null}
       <OtpInput label={t('auth.code')} length={CODE_LENGTH} value={code} onChange={setCode} />
       <FormError errorKey={error ? authErrorKey(error) : undefined} />
       <Button
@@ -61,7 +71,7 @@ export function VerifyPhoneScreen() {
       <TextLink
         label={canResend ? t('auth.resend') : t('auth.resendIn', { time: `0:${String(secondsLeft).padStart(2, '0')}` })}
         disabled={!canResend || !phoneNumber || sendCode.isPending}
-        onPress={() => phoneNumber && send(phoneNumber)}
+        onPress={resend}
       />
       <TextLink label={t('auth.later')} onPress={() => router.dismissTo('/')} />
     </AuthFrame>

@@ -14,6 +14,10 @@ const byCode: Record<string, ErrorKey> = {
   'auth/session-expired': 'errors.expired',
   'auth/expired-action-code': 'errors.expired',
   'auth/invalid-action-code': 'errors.expired',
+  'app/test-phone-only': 'errors.testPhoneOnly',
+  'auth/invalid-phone-number': 'errors.codeNotSent',
+  'auth/operation-not-allowed': 'errors.codeNotSent',
+  'auth/quota-exceeded': 'errors.tooMany',
   'auth/too-many-requests': 'errors.tooMany',
   'auth/network-request-failed': 'errors.offline',
 };

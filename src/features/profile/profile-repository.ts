@@ -18,7 +18,7 @@ const profileSchema = z.object({
   firstName: z.string(),
   lastName: z.string(),
   email: z.string(),
-  phone: z.string(),
+  phone: z.string().default(''),
   city: z.string().default(''),
 });
 
