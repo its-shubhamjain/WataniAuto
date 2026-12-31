@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","compilerOptions":{"moduleSuffixes":[".native",""],"noEmit":true},"include":["./src/**/*.ts","./src/**/*.tsx"]}
