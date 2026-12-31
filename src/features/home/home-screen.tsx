@@ -20,14 +20,19 @@ import { Grid } from '@/shared/ui/atoms/grid';
 import { SectionHeader } from '@/shared/ui/molecules/section-header';
 import { QueryView } from '@/shared/ui/organisms/query-view';
 
+import { WebsiteHome } from './website-home';
+
 const BRANDS_ON_HOME = 8;
 const POSTS_ON_HOME = 3;
 
 export function HomeScreen() {
+  return useBreakpoint() === 'mobile' ? <PhoneHome /> : <WebsiteHome />;
+}
+
+function PhoneHome() {
   const { t } = useTranslation();
   const router = useRouter();
   const session = useSession();
-  const isMobile = useBreakpoint() === 'mobile';
   const brands = useBrands();
   const models = useModels();
   const posts = usePosts();
@@ -36,7 +41,7 @@ export function HomeScreen() {
   return (
     <AppScreen>
       <View style={styles.greeting}>
-        {isMobile ? <Image source={mark} contentFit="contain" style={styles.mark} /> : null}
+        <Image source={mark} contentFit="contain" style={styles.mark} />
         <View style={styles.hello}>
           <AppText tone="muted">{t('home.hello')}</AppText>
           <AppText variant="title" accessibilityRole="header">

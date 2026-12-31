@@ -1,13 +1,13 @@
 import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type DimensionValue } from 'react-native';
 
 import { verticalGradient } from '@/shared/theme/gradient';
 import { colors, spacing } from '@/shared/theme/tokens';
 import { AppText } from '@/shared/ui/atoms/app-text';
 import { Icon } from '@/shared/ui/atoms/icon';
 
-type CarPhotoProps = { url: string | null; name: string; height?: number; hasStrip?: boolean };
+type CarPhotoProps = { url: string | null; name: string; height?: DimensionValue; hasStrip?: boolean };
 
 export function CarPhoto({ url, name, height = 180, hasStrip = false }: CarPhotoProps) {
   const { t } = useTranslation();

@@ -105,6 +105,7 @@ export const en = {
     suv: 'SUV',
     pickup: 'Pick-ups',
     empty: 'No cars match this filter.',
+    emptyBrand: 'This brand has no cars yet.',
     from: 'From {{price}}',
     details: 'View details',
     reserve: 'Reserve now',
@@ -121,6 +122,8 @@ export const en = {
     hello: 'Hello',
     guest: 'Dear guest',
     brands: 'Popular brands',
+    previousBrands: 'Previous brands',
+    moreBrands: 'More brands',
     featured: 'Featured car',
     latestBooking: 'My latest booking',
     news: 'News and updates',
@@ -208,7 +211,14 @@ export const en = {
     signIn: 'Log in to manage your profile.',
   },
   state: { retry: 'Try again', loading: 'Loading', failed: 'We could not load this.', gone: 'This item is not available.' },
-  menu: { open: 'Open menu', close: 'Close', rights: '© 2026 Watani Auto' },
+  menu: { open: 'Open menu', close: 'Close' },
+  footer: {
+    findUs: 'Find Us',
+    news: 'News & Updates',
+    careers: 'Careers',
+    followUs: 'Follow Us',
+    rights: '© 2026 Watani All Rights Reserved',
+  },
   notFound: { title: 'Page not found', action: 'Go to home' },
 };
 

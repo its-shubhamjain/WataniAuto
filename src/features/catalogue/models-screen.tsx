@@ -2,9 +2,11 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { WebsiteHome } from '@/features/home/website-home';
 import { AppScreen } from '@/features/shell/app-screen';
 import { useFormat } from '@/shared/i18n/use-format';
 import { spacing } from '@/shared/theme/tokens';
+import { useBreakpoint } from '@/shared/theme/use-breakpoint';
 import { Grid } from '@/shared/ui/atoms/grid';
 import { Chip } from '@/shared/ui/molecules/chip';
 import { Message } from '@/shared/ui/molecules/message';
@@ -17,6 +19,15 @@ import { filterModels, parseBodyType } from './filter-models';
 import { ModelCard } from './model-card';
 
 export function ModelsScreen() {
+  const isWide = useBreakpoint() !== 'mobile';
+  const { type, brand } = useLocalSearchParams<{ type?: string; brand?: string }>();
+  const brands = useBrands();
+  // A brand on its own has its own design on wide screens. A brand id from an old link may not exist.
+  const isKnown = !brands.data || brands.data.some((entry) => entry.id === brand);
+  return isWide && brand && !parseBodyType(type) && isKnown ? <WebsiteHome brandId={brand} /> : <ModelList />;
+}
+
+function ModelList() {
   const { t } = useTranslation();
   const { text } = useFormat();
   const router = useRouter();

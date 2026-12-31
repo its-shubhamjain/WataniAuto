@@ -10,7 +10,7 @@ type InfoPage = { id: string; title: LocalizedText; sections: Section[] };
 export const INFO_PAGES: InfoPage[] = [
   {
     id: 'about',
-    title: { en: 'About us', ar: 'من نحن' },
+    title: { en: 'About Us', ar: 'من نحن' },
     sections: [
       {
         heading: { en: 'Your next car, in one place', ar: 'سيارتك القادمة في مكان واحد' },
@@ -50,7 +50,7 @@ export const INFO_PAGES: InfoPage[] = [
   },
   {
     id: 'privacy',
-    title: { en: 'Privacy policy', ar: 'سياسة الخصوصية' },
+    title: { en: 'Privacy Policy', ar: 'سياسة الخصوصية' },
     sections: [
       {
         heading: { en: 'What we collect', ar: 'ما نجمعه' },
@@ -70,7 +70,7 @@ export const INFO_PAGES: InfoPage[] = [
   },
   {
     id: 'terms',
-    title: { en: 'Terms and conditions', ar: 'الشروط والأحكام' },
+    title: { en: 'Terms & Conditions', ar: 'الشروط والأحكام' },
     sections: [
       {
         heading: { en: 'Using the app', ar: 'استخدام التطبيق' },
@@ -90,7 +90,7 @@ export const INFO_PAGES: InfoPage[] = [
   },
   {
     id: 'cancellation',
-    title: { en: 'Cancellation policy', ar: 'سياسة الإلغاء' },
+    title: { en: 'Cancellation Policy', ar: 'سياسة الإلغاء' },
     sections: [
       {
         heading: { en: 'When you can cancel', ar: 'متى يمكنك الإلغاء' },

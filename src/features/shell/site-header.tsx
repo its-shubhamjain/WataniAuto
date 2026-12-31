@@ -1,29 +1,30 @@
 import { useGlobalSearchParams, usePathname, useRouter, type Href } from 'expo-router';
-import { useState } from 'react';
+import { Fragment, useState, type PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { BODY_TYPES } from '@/features/catalogue/catalogue-repository';
 import { parseBodyType } from '@/features/catalogue/filter-models';
 import { useSession } from '@/features/session/session-provider';
-import { usePreferences } from '@/shared/i18n/preferences';
-import { colors, layout, radius, spacing } from '@/shared/theme/tokens';
+import { glassHeader } from '@/shared/theme/glass';
+import { colors, fonts, layout, radius, spacing } from '@/shared/theme/tokens';
 import { useBreakpoint } from '@/shared/theme/use-breakpoint';
 import { AppText } from '@/shared/ui/atoms/app-text';
 import { Icon } from '@/shared/ui/atoms/icon';
 import { Logo } from '@/shared/ui/atoms/logo';
+import { LanguageMenu } from '@/shared/ui/molecules/language-menu';
 import { MenuRow } from '@/shared/ui/molecules/menu-row';
 import { Dialog } from '@/shared/ui/organisms/dialog';
 
-export function SiteHeader() {
+/** The website header. `children` is an optional second row, such as the brands on Home. */
+export function SiteHeader({ children }: PropsWithChildren) {
   const { t } = useTranslation();
   const router = useRouter();
   const session = useSession();
   const isDesktop = useBreakpoint() === 'desktop';
-  const language = usePreferences((state) => state.language);
-  const chooseLanguage = usePreferences((state) => state.chooseLanguage);
   const isModels = usePathname() === '/models';
-  const openType = parseBodyType(useGlobalSearchParams<{ type?: string }>().type);
+  const params = useGlobalSearchParams<{ type?: string; brand?: string }>();
+  const openType = parseBodyType(params.type);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const open = (href: Href) => {
@@ -33,33 +34,37 @@ export function SiteHeader() {
 
   return (
     <View role="banner" style={styles.header}>
-      <View style={styles.inner}>
+      <View style={[styles.inner, isDesktop && styles.desktop]}>
         <Pressable accessibilityRole="link" accessibilityLabel={t('common.appName')} hitSlop={8} onPress={() => open('/home')}>
-          <Logo />
+          <Logo height={40} />
         </Pressable>
         <View style={styles.links}>
           {isDesktop ? (
             <>
-              <NavLink label={t('models.all')} selected={isModels && !openType} onPress={() => open('/models')} />
+              <NavLink label={t('models.all')} selected={isModels && !openType && !params.brand} onPress={() => open('/models')} />
+              <Separator />
               {BODY_TYPES.map((type) => (
-                <NavLink
-                  key={type}
-                  label={t(`models.${type}`)}
-                  selected={isModels && openType === type}
-                  onPress={() => open({ pathname: '/models', params: { type } })}
-                />
+                <Fragment key={type}>
+                  <NavLink
+                    label={t(`models.${type}`)}
+                    selected={isModels && openType === type}
+                    onPress={() => open({ pathname: '/models', params: { type } })}
+                  />
+                  <Separator />
+                </Fragment>
               ))}
             </>
           ) : null}
-          <NavLink
-            label={language === 'ar' ? t('language.english') : t('language.arabic')}
-            onPress={() => chooseLanguage(language === 'ar' ? 'en' : 'ar')}
-          />
+          <View style={styles.language}>
+            <LanguageMenu />
+          </View>
+          <Separator />
           <Pressable accessibilityRole="button" accessibilityLabel={t('menu.open')} hitSlop={8} onPress={() => setMenuOpen(true)}>
             <Icon name="menu" />
           </Pressable>
         </View>
       </View>
+      {children}
       <Dialog placement="side" visible={menuOpen} title={t('common.appName')} onClose={() => setMenuOpen(false)}>
         <View>
           <MenuRow label={t('nav.home')} onPress={() => open('/home')} />
@@ -74,34 +79,44 @@ export function SiteHeader() {
   );
 }
 
+const Separator = () => <View style={styles.separator} />;
+
 type NavLinkProps = { label: string; onPress: () => void; selected?: boolean };
 
 function NavLink({ label, onPress, selected = false }: NavLinkProps) {
+  const [hovered, setHovered] = useState(false);
   return (
     <Pressable
       accessibilityRole="link"
       aria-current={selected ? 'page' : undefined}
-      hitSlop={8}
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
       onPress={onPress}
-      style={[styles.link, selected && styles.selected]}>
-      <AppText>{label}</AppText>
+      style={[styles.link, (selected || hovered) && styles.highlight]}>
+      <AppText variant="bodyLarge" numberOfLines={1} style={styles.label}>
+        {label}
+      </AppText>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  header: { backgroundColor: colors.surfaceEnd, borderBottomWidth: 1, borderBottomColor: colors.border },
+  // Above the page content, so the shadow falls on it.
+  header: { ...glassHeader, zIndex: 1 },
   inner: {
-    width: '100%',
-    maxWidth: layout.contentMaxWidth,
-    height: 72,
-    alignSelf: 'center',
+    height: layout.siteNavHeight,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: spacing.xl,
+    paddingHorizontal: spacing.xxl,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
   },
-  links: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  link: { paddingHorizontal: spacing.xs, paddingVertical: spacing.xs / 2, borderRadius: radius.web },
-  selected: { backgroundColor: colors.tile },
+  desktop: { paddingHorizontal: layout.siteGutter },
+  links: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  link: { height: 36, justifyContent: 'center', paddingHorizontal: 12, borderRadius: radius.web },
+  highlight: { backgroundColor: colors.tile },
+  label: { fontFamily: fonts.medium },
+  language: { paddingHorizontal: 12 },
+  separator: { width: 1, height: 24, backgroundColor: colors.border },
 });

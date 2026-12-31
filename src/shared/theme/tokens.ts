@@ -24,6 +24,11 @@ export const colors = {
   glassBottom: 'rgba(255, 255, 255, 0.04)',
   glassClear: 'rgba(255, 255, 255, 0)',
   glassBorder: 'rgba(255, 255, 255, 0.5)',
+  /** The website header fades from the first to the second. */
+  headerTop: '#000000',
+  headerBottom: 'rgba(0, 0, 0, 0.4)',
+  /** Top of the highlight behind a brand under the pointer. It fades to `tile`. */
+  brandHighlight: 'rgba(255, 255, 255, 0.4)',
   shadow: 'rgba(0, 0, 0, 0.24)',
   backdrop: 'rgba(0, 0, 0, 0.7)',
   tile: 'rgba(255, 255, 255, 0.1)',
@@ -37,6 +42,7 @@ export const colors = {
   shadeForm: 'rgba(24, 27, 32, 0.65)',
   shadeBottom: 'rgba(24, 27, 32, 0.9)',
   border: 'rgba(255, 255, 255, 0.16)',
+  footerLine: '#262B33',
 } as const;
 
 export const spacing = { xs: 8, sm: 16, md: 24, lg: 32, xl: 40, xxl: 48 } as const;
@@ -50,6 +56,7 @@ export const fonts = {
 } as const;
 
 export const typography = {
+  hero: { fontFamily: fonts.medium, fontSize: 50, lineHeight: 60 },
   display: { fontFamily: fonts.medium, fontSize: 32, lineHeight: 44 },
   title: { fontFamily: fonts.medium, fontSize: 24, lineHeight: 32 },
   heading: { fontFamily: fonts.medium, fontSize: 20, lineHeight: 28 },
@@ -61,4 +68,4 @@ export const typography = {
 
 export const breakpoints = { tablet: 768, desktop: 1200 } as const;
 
-export const layout = { controlHeight: 56, fieldHeight: 52, tabBarHeight: 60, brandBarHeight: 80, siteGutter: 100, contentMaxWidth: 1240 } as const;
+export const layout = { controlHeight: 56, fieldHeight: 52, tabBarHeight: 60, brandBarHeight: 80, siteNavHeight: 100, brandRowHeight: 80, siteGutter: 100, contentMaxWidth: 1240 } as const;
