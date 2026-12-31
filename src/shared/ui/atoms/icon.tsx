@@ -1,7 +1,8 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { ComponentProps } from 'react';
-import { I18nManager, Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { isRightToLeft } from '@/shared/i18n/is-right-to-left';
 import { colors } from '@/shared/theme/tokens';
 
 export type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
@@ -21,7 +22,5 @@ export function DirectionalIcon(props: IconProps) {
     </View>
   );
 }
-
-const isRightToLeft = () => (Platform.OS === 'web' ? document.documentElement.dir === 'rtl' : I18nManager.isRTL);
 
 const styles = StyleSheet.create({ flipped: { transform: [{ scaleX: -1 }] } });

@@ -21,8 +21,13 @@ export const colors = {
   backdrop: 'rgba(0, 0, 0, 0.7)',
   tile: 'rgba(255, 255, 255, 0.1)',
   photoTop: '#3B4753',
+  /** The desert in the sign-in photo, for the space below it. */
+  photoSand: '#A9803F',
+  photoSandClear: 'rgba(169, 128, 63, 0)',
+  clear: 'rgba(24, 27, 32, 0)',
   shadeTop: 'rgba(24, 27, 32, 0.25)',
   shadeMiddle: 'rgba(24, 27, 32, 0.45)',
+  shadeForm: 'rgba(24, 27, 32, 0.65)',
   shadeBottom: 'rgba(24, 27, 32, 0.9)',
   border: 'rgba(255, 255, 255, 0.16)',
 } as const;

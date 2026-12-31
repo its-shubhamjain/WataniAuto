@@ -26,7 +26,9 @@ test.each([
   { hasChosenLanguage: true, hasSeenTutorial: true, opens: 'home' },
 ])('a launch opens $opens', async ({ opens, ...preferences }) => {
   usePreferences.setState({ language: 'en', ...preferences });
+  jest.useFakeTimers();
   await renderRouter(routes, { initialUrl: '/' });
-  await act(async () => {});
+  expect(screen.getByText('Welcome to')).toBeTruthy();
+  await act(async () => jest.advanceTimersByTime(2000));
   expect(screen.getByText(opens)).toBeTruthy();
 });

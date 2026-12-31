@@ -10,15 +10,18 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
+import { WelcomeSplash } from '@/features/onboarding/welcome-splash';
 import { SessionProvider, useSession } from '@/features/session/session-provider';
 import { usePreferences } from '@/shared/i18n/preferences';
 import { useApplyLanguage } from '@/shared/i18n/use-apply-language';
 import { colors } from '@/shared/theme/tokens';
 
 void SplashScreen.preventAutoHideAsync();
+
+const WELCOME_MS = Platform.OS === 'web' ? 0 : 1500;
 
 const queryClient = new QueryClient();
 
@@ -39,6 +42,7 @@ function RootNavigator() {
   const hasChosenLanguage = usePreferences((state) => state.hasChosenLanguage);
   const needsTutorial = usePreferences((state) => !state.hasSeenTutorial) && Platform.OS !== 'web';
   const session = useSession();
+  const [welcomed, setWelcomed] = useState(WELCOME_MS === 0);
 
   // A font failure falls back to the system font instead of blocking the app.
   const ready = (fontsLoaded || fontError !== null) && languageReady && session.status !== 'loading';
@@ -46,10 +50,14 @@ function RootNavigator() {
   const needsPhoneCheck = session.status === 'signedIn' && !session.user.phoneVerified;
 
   useEffect(() => {
-    if (ready) void SplashScreen.hideAsync();
+    if (!ready) return;
+    void SplashScreen.hideAsync();
+    const timer = setTimeout(() => setWelcomed(true), WELCOME_MS);
+    return () => clearTimeout(timer);
   }, [ready]);
 
   if (!ready) return null;
+  if (!welcomed) return <WelcomeSplash />;
 
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>

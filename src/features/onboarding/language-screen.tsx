@@ -39,6 +39,6 @@ export function LanguageScreen() {
 }
 
 const styles = StyleSheet.create({
-  welcome: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
+  welcome: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.sm, paddingBottom: spacing.xxl },
   choice: { gap: spacing.sm, paddingBottom: spacing.xl },
 });

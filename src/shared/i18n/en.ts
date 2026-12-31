@@ -79,7 +79,6 @@ export const en = {
   },
   tutorial: {
     next: 'Next',
-    start: 'Get started',
     skip: 'Skip',
     one: { title: 'Find your next car', body: 'Browse popular brands and compare what each model offers.' },
     two: { title: 'Follow every booking', body: 'Track your booking from confirmation to delivery.' },
