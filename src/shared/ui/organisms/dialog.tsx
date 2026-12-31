@@ -1,0 +1,64 @@
+import type { PropsWithChildren } from 'react';
+import { useTranslation } from 'react-i18next';
+import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, View } from 'react-native';
+
+import { colors, radius, spacing } from '@/shared/theme/tokens';
+
+import { AppText } from '../atoms/app-text';
+import { IconButton } from '../atoms/icon-button';
+
+type DialogProps = PropsWithChildren<{
+  visible: boolean;
+  title: string;
+  onClose: () => void;
+  placement?: 'center' | 'sheet' | 'side';
+}>;
+
+/** React Native's Modal closes on Escape and the Android back button through onRequestClose. */
+export function Dialog({ visible, title, onClose, placement = 'center', children }: DialogProps) {
+  const { t } = useTranslation();
+  return (
+    <Modal transparent animationType="fade" visible={visible} onRequestClose={onClose}>
+      <KeyboardAvoidingView behavior="padding" style={[styles.page, pages[placement]]}>
+        <Pressable accessible={false} onPress={onClose} style={styles.backdrop} />
+        <View style={[styles.box, boxes[placement]]}>
+          <View style={styles.top}>
+            <AppText variant="heading" accessibilityRole="header" style={styles.title}>
+              {title}
+            </AppText>
+            {placement === 'center' ? null : <IconButton icon="close" label={t('menu.close')} onPress={onClose} />}
+          </View>
+          {children}
+        </View>
+      </KeyboardAvoidingView>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { flex: 1 },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: colors.backdrop },
+  box: {
+    width: '100%',
+    gap: spacing.sm,
+    padding: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.md,
+    backgroundColor: colors.background,
+  },
+  top: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  title: { flex: 1 },
+});
+
+const pages = StyleSheet.create({
+  center: { justifyContent: 'center', alignItems: 'center', padding: spacing.md },
+  sheet: { justifyContent: 'flex-end' },
+  side: { alignItems: 'flex-end' },
+});
+
+const boxes = StyleSheet.create({
+  center: { maxWidth: 440 },
+  sheet: { paddingBottom: spacing.xl },
+  side: { flex: 1, maxWidth: 380 },
+});
