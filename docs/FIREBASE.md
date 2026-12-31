@@ -28,7 +28,8 @@ needs a billing account.
 Steps 5 and 6 change the live project.
 
 Phone codes, test numbers included, need Saudi Arabia allowed in Authentication > Settings > SMS
-region policy. For testing, add test phone numbers in Authentication, so no SMS is sent. The password reset link
+region policy. For testing, add test phone numbers in Authentication, so no SMS is sent. On localhost only
+those numbers work, because Firebase does not accept localhost for real phone codes. The password reset link
 opens in the app only after its address is set in the console's email template.
 
 ## Update the live website

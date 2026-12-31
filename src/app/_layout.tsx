@@ -60,6 +60,7 @@ function RootNavigator() {
         {/* Also covers a restart before the tutorial, as when choosing English reloads the app. */}
         <Stack.Protected guard={!needsTutorial} redirectTo="tutorial">
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="index" />
           <Stack.Screen name="models/index" />
           <Stack.Screen name="models/[modelId]" />
           <Stack.Screen name="reserve/[modelId]" />

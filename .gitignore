@@ -54,3 +54,7 @@ firestore-debug.log
 # Firebase deploy cache and personal Claude settings
 .firebase/
 .claude/settings.local.json
+
+# Local tooling
+.codegraph/
+.vscode/tasks.json

@@ -21,5 +21,7 @@ const byCode: Record<string, ErrorKey> = {
 /** Both Firebase SDKs use the same `auth/...` codes. */
 export function authErrorKey(error: unknown): ErrorKey {
   const code = typeof error === 'object' && error !== null && 'code' in error ? String(error.code) : '';
-  return byCode[code] ?? 'errors.unknown';
+  const key = byCode[code];
+  if (!key && __DEV__) console.warn('Unknown sign-in error:', code || error);
+  return key ?? 'errors.unknown';
 }

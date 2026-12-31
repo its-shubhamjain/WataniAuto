@@ -28,7 +28,7 @@ export default function TabsLayout() {
           : { display: 'none' },
         sceneStyle: { backgroundColor: colors.background },
       }}>
-      <Tabs.Screen name="index" options={{ title: t('nav.home'), tabBarIcon: tabIcon('home') }} />
+      <Tabs.Screen name="home" options={{ title: t('nav.home'), tabBarIcon: tabIcon('home') }} />
       <Tabs.Screen name="explore" options={{ title: t('nav.explore'), tabBarIcon: tabIcon('compass') }} />
       <Tabs.Screen name="bookings" options={{ title: t('nav.bookings'), tabBarIcon: tabIcon('car-clock') }} />
       <Tabs.Screen name="profile" options={{ title: t('nav.profile'), tabBarIcon: tabIcon('account') }} />

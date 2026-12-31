@@ -22,7 +22,7 @@ const RESEND_SECONDS = 59;
 export function VerifyPhoneScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const goBack = useGoBack('/');
+  const goBack = useGoBack('/home');
   const { refresh } = useSession();
   const [code, setCode] = useState('');
   const { secondsLeft, restart } = useCountdown(RESEND_SECONDS);
@@ -34,7 +34,7 @@ export function VerifyPhoneScreen() {
       if (!sendCode.data) return;
       await authRepository.confirmPhone(sendCode.data, code);
       await refresh();
-      router.replace('/');
+      router.replace('/home');
     },
   });
 
@@ -63,7 +63,7 @@ export function VerifyPhoneScreen() {
         disabled={!canResend || !phoneNumber || sendCode.isPending}
         onPress={() => phoneNumber && send(phoneNumber)}
       />
-      <TextLink label={t('auth.later')} onPress={() => router.replace('/')} />
+      <TextLink label={t('auth.later')} onPress={() => router.replace('/home')} />
     </AuthFrame>
   );
 }

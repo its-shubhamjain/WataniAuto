@@ -27,27 +27,38 @@ export function LoginScreen() {
   // Nothing navigates on success: the root layout's guards react to the new session.
   const onSubmit = handleSubmit((values) => submit(() => authRepository.login(values)));
 
+  // Firebase does not say which of the two is wrong, so both are marked and the message shows once.
+  const isWrongLogin = errorKey === 'errors.wrongLogin';
+
   return (
     <AuthFrame title={t('auth.welcome')}>
-      <FormTextField control={control} name="email" label={t('auth.email')} autoComplete="email" keyboardType="email-address" />
+      <FormTextField
+        control={control}
+        name="email"
+        label={t('auth.email')}
+        autoComplete="email"
+        keyboardType="email-address"
+        serverErrorKey={isWrongLogin ? errorKey : undefined}
+      />
       <FormTextField
         control={control}
         name="password"
         label={t('auth.password')}
         autoComplete="current-password"
         isPassword
+        invalid={isWrongLogin}
         onSubmitEditing={() => void onSubmit()}
       />
       <View style={styles.forgot}>
         <TextLink plain label={t('auth.forgotLink')} onPress={() => router.push('/forgot-password')} />
       </View>
-      <FormError errorKey={errorKey} />
+      <FormError errorKey={isWrongLogin ? undefined : errorKey} />
       <Button label={t('auth.login')} disabled={pending} onPress={() => void onSubmit()} />
       <View style={styles.register}>
         <AppText>{t('auth.newUser')}</AppText>
         <TextLink label={t('auth.registerLink')} onPress={() => router.push('/register')} />
       </View>
-      <TextLink plain label={t('auth.skip')} onPress={() => router.replace('/')} />
+      <TextLink plain label={t('auth.skip')} onPress={() => router.replace('/home')} />
     </AuthFrame>
   );
 }

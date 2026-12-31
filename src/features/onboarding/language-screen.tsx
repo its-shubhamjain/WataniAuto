@@ -19,7 +19,7 @@ export function LanguageScreen() {
   const [selected, setSelected] = useState<Language>(savedLanguage);
 
   return (
-    <Screen width="form" backdrop={<PhotoBackdrop source={photo} look="blurred" />}>
+    <Screen width="form" backdrop={<PhotoBackdrop source={photo} look="blurred" mirrored />}>
       <View style={styles.welcome}>
         <AppText variant="title" align="center">
           {t('language.welcome')}

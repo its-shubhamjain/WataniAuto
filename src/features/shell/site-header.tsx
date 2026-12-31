@@ -34,7 +34,7 @@ export function SiteHeader() {
   return (
     <View role="banner" style={styles.header}>
       <View style={styles.inner}>
-        <Pressable accessibilityRole="link" accessibilityLabel={t('common.appName')} hitSlop={8} onPress={() => open('/')}>
+        <Pressable accessibilityRole="link" accessibilityLabel={t('common.appName')} hitSlop={8} onPress={() => open('/home')}>
           <Logo />
         </Pressable>
         <View style={styles.links}>
@@ -62,7 +62,7 @@ export function SiteHeader() {
       </View>
       <Dialog placement="side" visible={menuOpen} title={t('common.appName')} onClose={() => setMenuOpen(false)}>
         <View>
-          <MenuRow label={t('nav.home')} onPress={() => open('/')} />
+          <MenuRow label={t('nav.home')} onPress={() => open('/home')} />
           <MenuRow label={t('models.title')} onPress={() => open('/models')} />
           <MenuRow label={t('nav.explore')} onPress={() => open('/explore')} />
           <MenuRow label={t('nav.bookings')} onPress={() => open('/bookings')} />

@@ -13,7 +13,7 @@ export default function NotFoundRoute() {
       <AppText variant="title" accessibilityRole="header">
         {t('notFound.title')}
       </AppText>
-      <Button label={t('notFound.action')} onPress={() => router.replace('/')} />
+      <Button label={t('notFound.action')} onPress={() => router.replace('/home')} />
     </Screen>
   );
 }

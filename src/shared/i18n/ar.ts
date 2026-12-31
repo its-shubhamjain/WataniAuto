@@ -10,6 +10,8 @@ export const ar: Translations = {
     englishGreeting: 'Welcome to Watani Auto',
     english: 'English',
     arabic: 'العربية',
+    englishCode: 'EN',
+    arabicCode: 'AR',
     next: 'التالي',
   },
   nav: {
