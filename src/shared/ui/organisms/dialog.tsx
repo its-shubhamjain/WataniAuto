@@ -2,6 +2,7 @@ import type { PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, View } from 'react-native';
 
+import { glassSheet } from '@/shared/theme/glass';
 import { colors, radius, spacing } from '@/shared/theme/tokens';
 
 import { AppText } from '../atoms/app-text';
@@ -20,10 +21,10 @@ export function Dialog({ visible, title, onClose, placement = 'center', children
   return (
     <Modal transparent animationType="fade" visible={visible} onRequestClose={onClose}>
       <KeyboardAvoidingView behavior="padding" style={[styles.page, pages[placement]]}>
-        <Pressable accessible={false} onPress={onClose} style={styles.backdrop} />
+        <Pressable accessible={false} onPress={onClose} style={[styles.backdrop, placement === 'side' && styles.clear]} />
         <View style={[styles.box, boxes[placement]]}>
-          <View style={styles.top}>
-            <AppText variant="heading" accessibilityRole="header" style={styles.title}>
+          <View style={[styles.top, placement === 'side' && styles.sideTop]}>
+            <AppText variant={placement === 'side' ? 'title' : 'heading'} accessibilityRole="header" style={styles.title}>
               {title}
             </AppText>
             {placement === 'center' ? null : <IconButton icon="close" label={t('menu.close')} onPress={onClose} />}
@@ -49,6 +50,9 @@ const styles = StyleSheet.create({
   },
   top: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   title: { flex: 1 },
+  /** The website menu leaves the page behind it as it is. */
+  clear: { backgroundColor: 'transparent' },
+  sideTop: { height: 88, borderBottomWidth: 1, borderBottomColor: colors.border },
 });
 
 const pages = StyleSheet.create({
@@ -60,5 +64,15 @@ const pages = StyleSheet.create({
 const boxes = StyleSheet.create({
   center: { maxWidth: 440 },
   sheet: { paddingBottom: spacing.xl },
-  side: { flex: 1, maxWidth: 380 },
+  side: {
+    backgroundColor: 'transparent',
+    ...glassSheet,
+    flex: 1,
+    maxWidth: 470,
+    gap: 0,
+    paddingVertical: 0,
+    paddingHorizontal: spacing.xl,
+    borderWidth: 0,
+    borderRadius: 0,
+  },
 });

@@ -30,10 +30,19 @@ export const glassHeader: ViewStyle = {
   ...verticalGradient(colors.headerTop, colors.headerBottom),
   boxShadow: `0px 12px 44px ${colors.shadow}`,
 };
-/** Covers the photo on Home with the same glass, behind the cars of one brand. */
+/** The same glass without a shadow: the website menu, and the cars of one brand over the photo on Home. */
 export const glassSheet: ViewStyle = {
   ...glass(85, colors.headerTop, colors.headerBottom),
   ...verticalGradient(colors.headerTop, colors.headerBottom),
 };
 /** A button on a photo. */
 export const glassButton: ViewStyle = { ...glass(10, colors.glassTop, colors.tile), borderWidth: 1, borderColor: colors.glassBorder };
+/** A button on dark glass. Its border fades from white, which only browsers can draw. */
+export const glassOutline: ViewStyle = {
+  ...verticalGradient(colors.glassClear, colors.tile),
+  borderWidth: 1,
+  borderColor: colors.glassBorder,
+  ...(Platform.OS === 'web'
+    ? ({ borderImageSource: `linear-gradient(135deg, ${colors.text}, ${colors.tile})`, borderImageSlice: 1 } as ViewStyle)
+    : null),
+};

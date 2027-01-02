@@ -9,6 +9,7 @@ export const colors = {
   accentEnd: '#1959A8',
   success: '#02B66A',
   warning: '#FFB11B',
+  warningGlow: 'rgba(255, 177, 27, 0.5)',
   error: '#F62424',
   /** Lighter than `error`, because small red text is hard to read on the dark background. */
   errorText: '#FF7A7A',

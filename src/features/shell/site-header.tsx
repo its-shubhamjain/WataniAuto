@@ -5,7 +5,6 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { BODY_TYPES } from '@/features/catalogue/catalogue-repository';
 import { parseBodyType } from '@/features/catalogue/filter-models';
-import { useSession } from '@/features/session/session-provider';
 import { glassHeader } from '@/shared/theme/glass';
 import { colors, fonts, layout, radius, spacing } from '@/shared/theme/tokens';
 import { useBreakpoint } from '@/shared/theme/use-breakpoint';
@@ -13,24 +12,20 @@ import { AppText } from '@/shared/ui/atoms/app-text';
 import { Icon } from '@/shared/ui/atoms/icon';
 import { Logo } from '@/shared/ui/atoms/logo';
 import { LanguageMenu } from '@/shared/ui/molecules/language-menu';
-import { MenuRow } from '@/shared/ui/molecules/menu-row';
-import { Dialog } from '@/shared/ui/organisms/dialog';
+
+import { SiteMenu } from './site-menu';
 
 /** The website header. `children` is an optional second row, such as the brands on Home. */
 export function SiteHeader({ children }: PropsWithChildren) {
   const { t } = useTranslation();
   const router = useRouter();
-  const session = useSession();
   const isDesktop = useBreakpoint() === 'desktop';
   const isModels = usePathname() === '/models';
   const params = useGlobalSearchParams<{ type?: string; brand?: string }>();
   const openType = parseBodyType(params.type);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const open = (href: Href) => {
-    setMenuOpen(false);
-    router.navigate(href);
-  };
+  const open = (href: Href) => router.navigate(href);
 
   return (
     <View role="banner" style={styles.header}>
@@ -65,16 +60,7 @@ export function SiteHeader({ children }: PropsWithChildren) {
         </View>
       </View>
       {children}
-      <Dialog placement="side" visible={menuOpen} title={t('common.appName')} onClose={() => setMenuOpen(false)}>
-        <View>
-          <MenuRow label={t('nav.home')} onPress={() => open('/home')} />
-          <MenuRow label={t('models.title')} onPress={() => open('/models')} />
-          <MenuRow label={t('nav.explore')} onPress={() => open('/explore')} />
-          <MenuRow label={t('nav.bookings')} onPress={() => open('/bookings')} />
-          <MenuRow label={t('nav.profile')} onPress={() => open('/profile')} />
-          {session.status === 'guest' ? <MenuRow label={t('nav.login')} onPress={() => open('/login')} /> : null}
-        </View>
-      </Dialog>
+      <SiteMenu visible={menuOpen} onClose={() => setMenuOpen(false)} />
     </View>
   );
 }
